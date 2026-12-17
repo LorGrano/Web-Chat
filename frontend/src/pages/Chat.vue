@@ -125,12 +125,8 @@ export default defineComponent({
 
       <main class="col-12 col-md-9 col-lg-10 d-flex flex-column h-100">
         <div class="flex-grow-1 p-3 overflow-auto">
-          <article
-            v-for="msg in messaggi"
-            :key="msg.id"
-            class="card mb-2"
-            :class="{ 'border-primary': msg.utente_id === utente?.id }"
-          >
+          <article v-for="msg in messaggi" :key="msg.id" class="card mb-2"
+            :class="{ 'border-primary': msg.utente_id === utente?.id }">
             <div class="card-body py-2 px-3">
               <div class="d-flex justify-content-between align-items-center">
                 <strong>{{ msg.nickname }}</strong>
@@ -138,7 +134,8 @@ export default defineComponent({
                   <button @click="avviaModifica(msg)" class="btn btn-outline-secondary" aria-label="Modifica messaggio">
                     Modifica
                   </button>
-                  <button @click="eliminaMessaggio(msg.id)" class="btn btn-outline-danger" aria-label="Elimina messaggio">
+                  <button @click="eliminaMessaggio(msg.id)" class="btn btn-outline-danger"
+                    aria-label="Elimina messaggio">
                     Elimina
                   </button>
                 </div>
@@ -149,7 +146,10 @@ export default defineComponent({
                 <button @click="salvaModifica(msg.id)" class="btn btn-success btn-sm">Salva</button>
                 <button @click="messaggioInModifica = null" class="btn btn-secondary btn-sm">Annulla</button>
               </div>
-              <p v-else class="mb-0 mt-1">{{ msg.testo }}</p>
+              <p v-else class="mb-0 mt-1">
+                {{ msg.testo }}
+                <small v-if="msg.modificato" class="text-muted fst-italic ms-1">(modificato)</small>
+              </p>
             </div>
           </article>
         </div>
@@ -158,15 +158,8 @@ export default defineComponent({
           <div class="text-muted small mb-1" style="min-height: 1.2rem;">{{ utenteCheScrive }}</div>
           <form @submit.prevent="inviaMessaggio" class="d-flex gap-2">
             <label for="chat-input" class="visually-hidden">Scrivi un messaggio</label>
-            <input
-              id="chat-input"
-              v-model="nuovoMessaggio"
-              @input="gestisciDigitazione"
-              type="text"
-              class="form-control"
-              placeholder="Scrivi un messaggio..."
-              required
-            />
+            <input id="chat-input" v-model="nuovoMessaggio" @input="gestisciDigitazione" type="text"
+              class="form-control" placeholder="Scrivi un messaggio..." required />
             <button type="submit" class="btn btn-primary">Invia</button>
           </form>
         </div>

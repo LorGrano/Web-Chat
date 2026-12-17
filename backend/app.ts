@@ -31,10 +31,12 @@ db.exec(`
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     utente_id INTEGER NOT NULL,
     testo TEXT NOT NULL,
+    modificato INTEGER DEFAULT 0,
     timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (utente_id) REFERENCES utenti(id)
   );
 `);
+
 
 function hashPassword(password: string): string {
   return crypto.createHash('sha256').update(password).digest('hex');
@@ -93,7 +95,7 @@ app.post('/api/login', (req: Request, res: Response) => {
 // GET /api/messaggi - Lettura storico messaggi (READ)
 app.get('/api/messaggi', (_req: Request, res: Response) => {
   const stmt = db.prepare(`
-    SELECT m.id, m.utente_id, u.nickname, m.testo, m.timestamp
+    SELECT m.id, m.utente_id, u.nickname, m.testo, m.modificato, m.timestamp
     FROM messaggi m
     JOIN utenti u ON m.utente_id = u.id
     ORDER BY m.id ASC
@@ -114,7 +116,7 @@ app.post('/api/messaggi', (req: Request, res: Response) => {
   const info = insertStmt.run(Number(utente_id), testo.trim());
 
   const selectStmt = db.prepare(`
-    SELECT m.id, m.utente_id, u.nickname, m.testo, m.timestamp
+    SELECT m.id, m.utente_id, u.nickname, m.testo, m.modificato, m.timestamp
     FROM messaggi m
     JOIN utenti u ON m.utente_id = u.id
     WHERE m.id = ?
@@ -134,7 +136,7 @@ app.put('/api/messaggi/:id', (req: Request, res: Response) => {
     return;
   }
 
-  const updateStmt = db.prepare('UPDATE messaggi SET testo = ? WHERE id = ?');
+  const updateStmt = db.prepare('UPDATE messaggi SET testo = ?, modificato = 1 WHERE id = ?');
   const result = updateStmt.run(testo.trim(), id);
 
   if (result.changes === 0) {
@@ -143,7 +145,7 @@ app.put('/api/messaggi/:id', (req: Request, res: Response) => {
   }
 
   const selectStmt = db.prepare(`
-    SELECT m.id, m.utente_id, u.nickname, m.testo, m.timestamp
+    SELECT m.id, m.utente_id, u.nickname, m.testo, m.modificato, m.timestamp
     FROM messaggi m
     JOIN utenti u ON m.utente_id = u.id
     WHERE m.id = ?
@@ -215,4 +217,10 @@ app.use((_req: Request, res: Response) => {
 
 server.listen(PORT, () => {
   console.log(`Server backend attivo su http://localhost:${PORT}`);
+});
+
+app.use(express.static(path.join(import.meta.dirname, 'public')));
+
+app.use((_req: Request, res: Response) => {
+  res.sendFile(path.join(import.meta.dirname, 'public', 'index.html'));
 });

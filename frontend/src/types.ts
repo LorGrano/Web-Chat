@@ -9,5 +9,7 @@ export interface Messaggio {
   utente_id: number;
   nickname: string;
   testo: string;
+  modificato: number;
   timestamp: string;
 }
+
