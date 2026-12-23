@@ -9,21 +9,18 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "axios": "^1.22.0",
-    "bootstrap": "^5.3.9",
-    "socket.io-client": "^4.8.4",
-    "vue": "^3.5.47",
-    "vue-router": "^5.7.1"
+    "axios": "^1.7.9",
+    "bootstrap": "^5.3.3",
+    "socket.io-client": "^4.8.1",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
-    "@vitejs/devtools": "^0.9.2",
-    "@vitejs/devtools-rolldown": "^0.9.2",
-    "@vitejs/devtools-vite": "^0.9.2",
-    "@vitejs/plugin-vue": "^6.1.1",
-    "@vue/tsconfig": "^0.9.1",
-    "typescript": "~6.0.3",
-    "vite": "^8.4.3",
-    "vue-tsc": "^3.4.1"
+    "@types/node": "^22.20.8",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/tsconfig": "^0.7.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.0.5",
+    "vue-tsc": "^2.1.10"
   }
 }

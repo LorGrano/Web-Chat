@@ -2,18 +2,24 @@
   "name": "chat-backend",
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "dev": "tsx watch app.ts",
-    "start": "node app.ts"
+    "start": "tsx app.ts",
+    "typecheck": "tsc"
   },
   "dependencies": {
     "express": "^5.1.0",
-    "socket.io": "^4.8.1"
+    "multer": "^2.0.2",
+    "socket.io": "^4.8.1",
+    "tsx": "^4.19.2"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
-    "@types/node": "^22.0.0",
-    "tsx": "^4.19.2",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^22.13.0",
     "typescript": "^5.7.2"
   }
 }

@@ -1,0 +1,6 @@
+node_modules/
+.vs/
+.vite/
+*.db
+uploads/
+chat-homedroid.zip

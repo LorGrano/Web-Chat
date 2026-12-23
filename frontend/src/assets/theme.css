@@ -1,0 +1,161 @@
+:root,
+[data-bs-theme="light"] {
+  --bs-body-font-family: 'Inter', sans-serif;
+  --bs-body-bg: #F9F7F2;
+  --bs-body-color: #1E293B;
+  --bs-border-color: #E5E0D8;
+
+  --chat-sidebar-bg: #F2EFE9;
+  --chat-card-bg: #FFFFFF;
+  --chat-primary: #1E3A8A;
+  --chat-primary-hover: #172554;
+  --chat-my-msg-bg: #1E3A8A;
+  --chat-my-msg-text: #FFFFFF;
+}
+
+[data-bs-theme="dark"] {
+  --bs-body-font-family: 'Inter', sans-serif;
+  --bs-body-bg: #09090a;
+  --bs-body-color: #f3f4f6;
+  --bs-border-color: #0b0b0d;
+  --bs-focus-ring-color: rgba(192, 132, 252, 0.5);
+
+  --chat-sidebar-bg: #141418;
+  --chat-card-bg: #1f2028;
+  --chat-primary: #674787;
+  --chat-primary-hover: #553a70;
+  --chat-my-msg-bg: #674787;
+  --chat-my-msg-text: #ffffff;
+}
+
+/* I bordi scuri della palette non bastano per riconoscere i campi: qui serve più contrasto */
+[data-bs-theme="dark"] .form-control { border-color: #6b6b76; }
+[data-bs-theme="dark"] .form-control:focus { border-color: #c084fc; }
+
+body {
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.chat-navbar,
+.chat-sidebar,
+.chat-input-bar {
+  background-color: var(--chat-sidebar-bg) !important;
+  border-color: var(--bs-border-color) !important;
+}
+
+.chat-card {
+  background-color: var(--chat-card-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 12px;
+}
+
+.chat-msg-mine {
+  background-color: var(--chat-my-msg-bg);
+  color: var(--chat-my-msg-text);
+  border: none;
+}
+
+.btn-navy {
+  background-color: var(--chat-primary);
+  border-color: var(--chat-primary);
+  color: #FFFFFF;
+}
+
+.btn-navy:hover {
+  background-color: var(--chat-primary-hover);
+  border-color: var(--chat-primary-hover);
+  color: #FFFFFF;
+}
+
+/* Altezza realmente visibile (le barre del browser mobile riducono lo spazio) */
+.chat-app {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overflow: clip; /* la pagina non può scorrere: scorrono solo i singoli pannelli */
+}
+.chat-app > header,
+.chat-input-bar { flex-shrink: 0; }
+
+/* Layout: su telefono si vede un pannello alla volta */
+.chat-layout { min-height: 0; }
+.chat-main { flex: 1 1 0; min-width: 0; min-height: 0; }
+.colonna-stanze,
+.colonna-info { display: none; }
+.colonna-stanze.aperto,
+.colonna-info.aperto { display: block; flex: 1 1 auto; }
+.chat-main.nascosto { display: none !important; }
+.ricerca { order: 3; width: 100%; }
+
+@media (min-width: 768px) {
+  .colonna-stanze { display: block; flex: 0 0 240px; }
+  .ricerca { order: 0; width: 340px; }
+  .chat-main.nascosto:has(~ .colonna-info.aperto) { display: none !important; }
+  .chat-main.nascosto { display: flex !important; }
+}
+@media (min-width: 992px) {
+  .colonna-info { display: block; flex: 0 0 280px; }
+  .chat-main.nascosto { display: flex !important; }
+}
+
+.chat-dialog { width: min(420px, 92vw); color: var(--bs-body-color); }
+.chat-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+
+.chat-bolla { max-width: 85%; }
+.testo-messaggio { white-space: pre-wrap; overflow-wrap: anywhere; }
+.citazione { border-left: 3px solid currentColor; padding-left: 0.5rem; overflow-wrap: anywhere; }
+
+/* Contrasto sufficiente in entrambi i temi */
+.stella-piena { color: #92600a; }
+[data-bs-theme="dark"] .stella-piena { color: #ffc107; }
+.btn-outline-secondary { --bs-btn-color: var(--bs-secondary-color); }
+.btn-outline-danger { --bs-btn-color: #b02a37; --bs-btn-border-color: #b02a37; }
+[data-bs-theme="dark"] .btn-outline-danger { --bs-btn-color: #ea868f; --bs-btn-border-color: #ea868f; }
+
+/* Pulsanti essenziali: senza bordo, con un'area di tocco di almeno 44px */
+.btn-icona,
+.btn-tondo {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+.btn-icona { background: none; border: 0; color: inherit; font-size: 1.2rem; }
+.btn-altro { background: none; border: 0; color: inherit; min-width: 32px; min-height: 32px; font-size: 1.1rem; }
+.voce-menu {
+  display: block;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  color: var(--bs-body-color);
+  text-align: left;
+  text-decoration: none;
+}
+.voce-menu:hover { background: var(--chat-card-bg); }
+.azioni { padding: 0.25rem; }
+.azioni button {
+  background: none;
+  border: 0;
+  color: var(--bs-body-color);
+  min-height: 40px;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+}
+.filtro-attivo {
+  border: 0;
+  border-bottom: 1px solid var(--bs-border-color);
+  background: var(--chat-card-bg);
+  color: var(--bs-body-color);
+  min-height: 40px;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 767.98px) {
+  .colonna-stanze.aperto,
+  .colonna-info.aperto { border: 0 !important; }
+}
